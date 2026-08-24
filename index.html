@@ -1,0 +1,3043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Revent Store | Uniformes escolares</title>
+
+<style>
+
+:root{
+--green:#168a62;
+--green2:#0f6f50;
+--light:#eef9f4;
+--dark:#18352c;
+--text:#29423a;
+--muted:#6d7f78;
+--white:#fff;
+--line:#dce9e4;
+--red:#b42318;
+}
+
+*{
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:Arial,Helvetica,sans-serif;
+background:#f7faf9;
+color:var(--text);
+}
+
+/* ================= HEADER ================= */
+
+header{
+background:#fff;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:20;
+}
+
+.nav{
+max-width:1180px;
+margin:auto;
+min-height:72px;
+display:flex;
+align-items:center;
+gap:15px;
+padding:10px 20px;
+}
+
+.logo{
+font-weight:800;
+font-size:24px;
+color:var(--green);
+margin-right:auto;
+}
+
+.logo span{
+color:var(--dark);
+}
+
+nav a{
+color:var(--text);
+text-decoration:none;
+margin:0 8px;
+font-weight:600;
+}
+
+.btn{
+border:0;
+border-radius:10px;
+padding:12px 18px;
+font-weight:700;
+cursor:pointer;
+transition:.2s;
+}
+
+.btn:hover{
+transform:translateY(-2px);
+}
+
+.btn-primary{
+background:var(--green);
+color:#fff;
+}
+
+.btn-primary:hover{
+background:var(--green2);
+}
+
+.btn-light{
+background:var(--light);
+color:var(--green2);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+background:linear-gradient(135deg,#e9f8f1,#fff);
+padding:70px 20px;
+}
+
+.hero-inner{
+max-width:1180px;
+margin:auto;
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:45px;
+align-items:center;
+}
+
+.badge{
+display:inline-block;
+background:#d7f1e6;
+color:var(--green2);
+padding:8px 12px;
+border-radius:999px;
+font-size:13px;
+font-weight:700;
+}
+
+h1{
+font-size:52px;
+line-height:1.05;
+margin:16px 0;
+color:var(--dark);
+}
+
+h1 span{
+color:var(--green);
+}
+
+.hero p{
+font-size:18px;
+line-height:1.6;
+color:var(--muted);
+max-width:650px;
+}
+
+.hero-card{
+background:white;
+border-radius:25px;
+padding:24px;
+box-shadow:0 15px 45px #153d2d18;
+border:1px solid var(--line);
+}
+
+.uniform{
+height:300px;
+border-radius:20px;
+background:linear-gradient(135deg,#e7f6ef,#d2eee2);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:120px;
+}
+
+.search{
+margin-top:25px;
+background:#fff;
+border:1px solid var(--line);
+border-radius:14px;
+padding:8px;
+display:flex;
+gap:8px;
+}
+
+.search input{
+flex:1;
+border:0;
+outline:0;
+padding:12px;
+font-size:15px;
+}
+
+/* ================= SECCIONES ================= */
+
+section{
+max-width:1180px;
+margin:auto;
+padding:55px 20px;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:30px;
+}
+
+.section-title h2{
+font-size:32px;
+color:var(--dark);
+margin:0 0 8px;
+}
+
+.section-title p{
+color:var(--muted);
+}
+
+/* ================= FILTROS ================= */
+
+.filters{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:12px;
+}
+
+.filters select,
+.filters input{
+border:1px solid var(--line);
+background:#fff;
+padding:11px;
+border-radius:9px;
+color:var(--text);
+}
+
+.filter-info{
+margin-bottom:24px;
+color:var(--muted);
+font-size:14px;
+font-weight:600;
+}
+
+/* ================= PRODUCTOS ================= */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.product{
+background:#fff;
+border:1px solid var(--line);
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 5px 18px #17382b0d;
+transition:.2s;
+}
+
+.product:hover{
+transform:translateY(-4px);
+box-shadow:0 10px 25px #17382b18;
+}
+
+.product-img{
+height:190px;
+background:#eaf6f1;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:72px;
+overflow:hidden;
+}
+
+.product-img img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.product-body{
+padding:18px;
+}
+
+.product h3{
+margin:0 0 8px;
+color:var(--dark);
+}
+
+.meta{
+color:var(--muted);
+font-size:14px;
+line-height:1.6;
+}
+
+.description{
+background:#f7faf9;
+border-radius:10px;
+padding:10px;
+margin:10px 0;
+font-size:14px;
+line-height:1.5;
+}
+
+.price{
+font-size:23px;
+font-weight:800;
+color:var(--green);
+margin:13px 0;
+}
+
+.status{
+display:inline-block;
+background:#fff3df;
+color:#a76713;
+border-radius:7px;
+padding:5px 8px;
+font-size:12px;
+font-weight:700;
+}
+
+.quality{
+font-size:16px;
+margin-top:5px;
+}
+
+.ai-mini{
+margin-top:10px;
+padding:9px;
+border-radius:9px;
+background:#f1faf6;
+color:var(--green2);
+font-size:13px;
+font-weight:700;
+}
+
+.no-results{
+grid-column:1/-1;
+text-align:center;
+background:#fff;
+border:1px solid var(--line);
+border-radius:16px;
+padding:40px;
+color:var(--muted);
+}
+
+/* ================= CONVERSACIONES ================= */
+
+.conversations{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+.conversation-card{
+background:white;
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px;
+cursor:pointer;
+transition:.2s;
+}
+
+.conversation-card:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 20px #17382b12;
+}
+
+.conversation-title{
+font-weight:800;
+color:var(--dark);
+font-size:18px;
+}
+
+.conversation-user{
+color:var(--green2);
+font-weight:700;
+margin-top:5px;
+}
+
+.last-message{
+color:var(--muted);
+margin-top:8px;
+}
+
+.empty-conversations{
+background:white;
+border:1px solid var(--line);
+border-radius:16px;
+padding:35px;
+text-align:center;
+color:var(--muted);
+}
+
+/* ================= FEATURES ================= */
+
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+
+.feature{
+background:#fff;
+border:1px solid var(--line);
+border-radius:16px;
+padding:25px;
+}
+
+.icon{
+font-size:34px;
+}
+
+.feature h3{
+color:var(--dark);
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+background:var(--dark);
+color:#fff;
+max-width:none;
+}
+
+.about-inner{
+max-width:1180px;
+margin:auto;
+padding:55px 20px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.about p{
+color:#d6e5df;
+line-height:1.7;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.stat{
+background:#24493e;
+padding:22px;
+border-radius:14px;
+}
+
+.stat strong{
+display:block;
+font-size:30px;
+color:#fff;
+}
+
+.stat small{
+color:#c7ddd5;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+background:#102a23;
+color:#bdd0c9;
+padding:28px 20px;
+text-align:center;
+}
+
+/* ================= MODALES ================= */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#102a2399;
+z-index:50;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.modal-box{
+background:#fff;
+border-radius:18px;
+padding:25px;
+max-width:550px;
+width:100%;
+max-height:90vh;
+overflow-y:auto;
+}
+
+.close{
+float:right;
+background:none;
+border:0;
+font-size:24px;
+cursor:pointer;
+}
+
+.modal-box input,
+.modal-box select,
+.modal-box textarea{
+width:100%;
+padding:12px;
+margin:7px 0 12px;
+border:1px solid var(--line);
+border-radius:9px;
+font-family:inherit;
+}
+
+.preview{
+width:100%;
+height:220px;
+border-radius:14px;
+background:#eaf6f1;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+margin:10px 0 15px;
+font-size:80px;
+}
+
+.preview img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* ================= IA ================= */
+
+.ai-box{
+background:#f1faf6;
+border:1px solid #cde9dd;
+border-radius:12px;
+padding:15px;
+margin:12px 0 15px;
+}
+
+.ai-title{
+font-weight:800;
+color:var(--green2);
+margin-bottom:8px;
+}
+
+.ai-score{
+font-size:28px;
+font-weight:800;
+color:var(--green);
+margin:7px 0;
+}
+
+.ai-observation{
+color:var(--text);
+line-height:1.5;
+}
+
+/* ================= DETALLES ================= */
+
+.detail-image{
+width:100%;
+max-height:300px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.detail-price{
+font-size:30px;
+color:var(--green);
+font-weight:800;
+margin:15px 0;
+}
+
+.detail-ai{
+background:#f1faf6;
+padding:15px;
+border-radius:12px;
+margin:15px 0;
+line-height:1.5;
+}
+
+/* ================= CHAT ================= */
+
+.chat-box{
+border:1px solid var(--line);
+border-radius:15px;
+overflow:hidden;
+background:#f7faf9;
+}
+
+.chat-header{
+background:var(--green);
+color:#fff;
+padding:15px;
+}
+
+.chat-messages{
+height:350px;
+overflow-y:auto;
+padding:15px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.message{
+max-width:78%;
+padding:10px 13px;
+border-radius:14px;
+line-height:1.4;
+word-wrap:break-word;
+}
+
+.message.mine{
+align-self:flex-end;
+background:var(--green);
+color:#fff;
+border-bottom-right-radius:4px;
+}
+
+.message.theirs{
+align-self:flex-start;
+background:#fff;
+border:1px solid var(--line);
+border-bottom-left-radius:4px;
+}
+
+.message small{
+display:block;
+font-size:10px;
+opacity:.7;
+margin-top:4px;
+}
+
+.chat-input{
+display:flex;
+gap:8px;
+padding:10px;
+background:#fff;
+border-top:1px solid var(--line);
+}
+
+.chat-input input{
+flex:1;
+margin:0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:800px){
+
+.hero-inner,
+.about-inner{
+grid-template-columns:1fr;
+}
+
+.grid,
+.features,
+.conversations{
+grid-template-columns:1fr;
+}
+
+.hero{
+padding-top:40px;
+}
+
+h1{
+font-size:40px;
+}
+
+nav{
+display:none;
+}
+
+.nav{
+gap:8px;
+}
+
+.logo{
+font-size:20px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+♻️ Revent <span>Store</span>
+</div>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#catalogo">Uniformes</a>
+<a href="#conversaciones">💬 Conversaciones</a>
+<a href="#como">Cómo funciona</a>
+<a href="#nosotros">Nosotros</a>
+</nav>
+
+<button
+id="accountButton"
+class="btn btn-primary"
+onclick="openAuthModal()"
+>
+👤 Registrarse
+</button>
+
+<button
+class="btn btn-light"
+onclick="openModal()"
+>
+Publicar
+</button>
+
+</div>
+
+</header>
+
+
+<main>
+
+<!-- ================= INICIO ================= -->
+
+<section class="hero" id="inicio">
+
+<div class="hero-inner">
+
+<div>
+
+<span class="badge">
+♻️ Compra inteligente • Reutiliza • Ahorra
+</span>
+
+<h1>
+Tu uniforme puede tener una
+<span>segunda oportunidad.</span>
+</h1>
+
+<p>
+Revent Store conecta a familias de Arequipa para comprar y vender
+uniformes escolares de segunda mano en buen estado.
+</p>
+
+<div class="search">
+
+<input
+id="heroSearch"
+placeholder="¿Qué uniforme estás buscando?"
+>
+
+<button
+class="btn btn-primary"
+onclick="searchProducts()"
+>
+Buscar
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-card">
+
+<div class="uniform">
+👔
+</div>
+
+<p>
+<b>Hasta 70% de ahorro</b>
+<br>
+<span style="color:#6d7f78">
+Encuentra prendas a precios accesibles y ayuda a reducir
+el desperdicio textil.
+</span>
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CATÁLOGO ================= -->
+
+<section id="catalogo">
+
+<div class="section-title">
+
+<h2>Uniformes disponibles</h2>
+
+<p>
+Encuentra una opción según institución, talla y presupuesto.
+</p>
+
+</div>
+
+<div class="filters">
+
+<select id="school">
+
+<option value="">
+Todas las instituciones
+</option>
+
+<option>
+I.E. Nuestra Señora de la Medalla Milagrosa
+</option>
+
+<option>
+I.E. Juan Pablo Vizcardo y Guzmán
+</option>
+
+<option>
+Otra institución
+</option>
+
+</select>
+
+<select id="size">
+
+<option value="">Todas las tallas</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+
+</select>
+
+<input
+id="maxPrice"
+type="number"
+min="0"
+placeholder="Precio máximo"
+>
+
+<button
+class="btn btn-light"
+onclick="filterProducts()"
+>
+Aplicar filtros
+</button>
+
+</div>
+
+<div
+class="filter-info"
+id="filterInfo"
+>
+Mostrando todos los uniformes
+</div>
+
+<div
+class="grid"
+id="products"
+></div>
+
+</section>
+
+
+<!-- ================= CONVERSACIONES ================= -->
+
+<section id="conversaciones">
+
+<div class="section-title">
+
+<h2>💬 Mis conversaciones</h2>
+
+<p>
+Aquí aparecerán tus conversaciones con vendedores.
+</p>
+
+</div>
+
+<div
+id="conversationList"
+class="conversations"
+></div>
+
+</section>
+
+
+<!-- ================= COMO FUNCIONA ================= -->
+
+<section id="como">
+
+<div class="section-title">
+
+<h2>¿Cómo funciona?</h2>
+
+<p>
+Una forma simple de darle otra vida a los uniformes.
+</p>
+
+</div>
+
+<div class="features">
+
+<div class="feature">
+
+<div class="icon">📸</div>
+
+<h3>1. Publica</h3>
+
+<p>
+Registra tu uniforme, agrega foto, descripción,
+talla, institución y precio.
+</p>
+
+</div>
+
+<div class="feature">
+
+<div class="icon">🔎</div>
+
+<h3>2. Busca</h3>
+
+<p>
+Encuentra uniformes usando filtros por institución,
+talla y precio.
+</p>
+
+</div>
+
+<div class="feature">
+
+<div class="icon">💬</div>
+
+<h3>3. Contacta</h3>
+
+<p>
+Abre una conversación con el vendedor y coordina
+la compra.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= NOSOTROS ================= -->
+
+<div
+class="about"
+id="nosotros"
+>
+
+<div class="about-inner">
+
+<div>
+
+<h2>
+Una solución para las familias y el planeta
+</h2>
+
+<p>
+Revent Store nace ante el gasto que representa comprar
+uniformes escolares nuevos y la cantidad de prendas que
+quedan sin uso.
+</p>
+
+<p>
+Nuestra propuesta facilita la reutilización de uniformes
+en buen estado y genera una alternativa económica para
+las familias de Arequipa.
+</p>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<strong>70%</strong>
+<small>
+de ahorro potencial
+</small>
+</div>
+
+<div class="stat">
+<strong>3–5%</strong>
+<small>
+comisión por venta
+</small>
+</div>
+
+<div class="stat">
+<strong>♻️</strong>
+<small>
+reutilización textil
+</small>
+</div>
+
+<div class="stat">
+<strong>📍</strong>
+<small>
+Arequipa
+</small>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</main>
+
+
+<footer>
+Revent Store © 2026 · Proyecto emprendedor · Arequipa
+</footer>
+
+
+<!-- ================================================= -->
+<!-- MODAL PUBLICAR -->
+<!-- ================================================= -->
+
+<div
+class="modal"
+id="modal"
+>
+
+<div class="modal-box">
+
+<button
+class="close"
+onclick="closeModal()"
+>
+×
+</button>
+
+<h2>📦 Publicar uniforme</h2>
+
+<label>Nombre del uniforme</label>
+
+<input
+id="pname"
+placeholder="Ej. Polo escolar blanco"
+>
+
+<label>Institución educativa</label>
+
+<input
+id="pschool"
+placeholder="Nombre de la institución"
+>
+
+<label>Talla</label>
+
+<select id="psize">
+
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+
+</select>
+
+<label>Precio (S/)</label>
+
+<input
+id="pprice"
+type="number"
+min="1"
+placeholder="Ej. 25"
+>
+
+<label>📝 Descripción</label>
+
+<textarea
+id="pdescription"
+rows="4"
+maxlength="300"
+placeholder="Ej. Polo usado pocas veces, limpio y en buen estado..."
+></textarea>
+
+<label>📸 Foto del uniforme</label>
+
+<input
+id="pimage"
+type="file"
+accept="image/jpeg,image/png,image/webp"
+onchange="previewImage()"
+>
+
+<div
+class="preview"
+id="imagePreview"
+>
+👕
+</div>
+
+<label>⭐ Calidad de la prenda</label>
+
+<select id="pquality">
+
+<option value="5">⭐⭐⭐⭐⭐ - Excelente</option>
+<option value="4">⭐⭐⭐⭐ - Muy buena</option>
+<option value="3">⭐⭐⭐ - Buena</option>
+<option value="2">⭐⭐ - Regular</option>
+<option value="1">⭐ - Necesita mejorar</option>
+
+</select>
+
+
+<div class="ai-box">
+
+<div class="ai-title">
+🤖 Revent IA — Evaluación visual
+</div>
+
+<div id="aiResult">
+Sube una fotografía para analizarla.
+</div>
+
+<button
+type="button"
+class="btn btn-light"
+style="margin-top:10px;width:100%"
+id="aiButton"
+onclick="analyzeWithAI()"
+disabled
+>
+🤖 Analizar foto con IA
+</button>
+
+</div>
+
+
+<button
+class="btn btn-primary"
+style="width:100%"
+onclick="publish()"
+>
+📦 Publicar uniforme
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- MODAL DETALLES -->
+<!-- ================================================= -->
+
+<div
+class="modal"
+id="detailModal"
+>
+
+<div class="modal-box">
+
+<button
+class="close"
+onclick="closeDetail()"
+>
+×
+</button>
+
+<div id="detailContent"></div>
+
+</div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- MODAL LOGIN -->
+<!-- ================================================= -->
+
+<div
+class="modal"
+id="authModal"
+>
+
+<div class="modal-box">
+
+<button
+class="close"
+onclick="closeAuthModal()"
+>
+×
+</button>
+
+<h2>👤 Cuenta de Revent Store</h2>
+
+<p>
+Para publicar o contactar vendedores debes iniciar sesión.
+</p>
+
+<label>Correo electrónico</label>
+
+<input
+id="authEmail"
+type="email"
+placeholder="ejemplo@gmail.com"
+>
+
+<button
+class="btn btn-primary"
+style="width:100%"
+onclick="registerUser()"
+>
+📝 Registrarme
+</button>
+
+<button
+class="btn btn-light"
+style="width:100%;margin-top:8px"
+onclick="loginUser()"
+>
+🔑 Iniciar sesión
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- MODAL CHAT -->
+<!-- ================================================= -->
+
+<div
+class="modal"
+id="chatModal"
+>
+
+<div class="modal-box">
+
+<button
+class="close"
+onclick="closeChat()"
+>
+×
+</button>
+
+<div id="chatBox"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   CONFIGURACIÓN
+===================================================== */
+
+const ADMIN_EMAIL =
+"2doaequipo1@gmail.com";
+
+let currentUser =
+localStorage.getItem("reventCurrentUser") || null;
+
+
+let users =
+JSON.parse(
+localStorage.getItem("reventUsers") || "[]"
+);
+
+
+let products =
+JSON.parse(
+localStorage.getItem("reventProducts") || "null"
+);
+
+
+let conversations =
+JSON.parse(
+localStorage.getItem("reventConversations") || "[]"
+);
+
+
+let selectedImageBase64 = null;
+
+let aiEvaluation = null;
+
+let activeConversationId = null;
+
+
+/* =====================================================
+   PRODUCTOS INICIALES
+===================================================== */
+
+if(!products){
+
+products = [
+
+{
+id:1,
+name:"Polo escolar blanco",
+school:"I.E. Nuestra Señora de la Medalla Milagrosa",
+size:"M",
+price:20,
+quality:5,
+description:"Polo escolar en buen estado.",
+emoji:"👕",
+image:null,
+ai:null,
+ownerEmail:ADMIN_EMAIL
+},
+
+{
+id:2,
+name:"Pantalón escolar",
+school:"I.E. Nuestra Señora de la Medalla Milagrosa",
+size:"L",
+price:35,
+quality:4,
+description:"Pantalón usado y conservado.",
+emoji:"👖",
+image:null,
+ai:null,
+ownerEmail:ADMIN_EMAIL
+},
+
+{
+id:3,
+name:"Sombrero escolar",
+school:"I.E. Juan Pablo Vizcardo y Guzmán",
+size:"M",
+price:15,
+quality:5,
+description:"Sombrero escolar en muy buen estado.",
+emoji:"🎩",
+image:null,
+ai:null,
+ownerEmail:ADMIN_EMAIL
+},
+
+{
+id:4,
+name:"Casaca escolar",
+school:"Otra institución",
+size:"S",
+price:45,
+quality:4,
+description:"Casaca escolar abrigadora.",
+emoji:"🧥",
+image:null,
+ai:null,
+ownerEmail:ADMIN_EMAIL
+}
+
+];
+
+saveProducts();
+
+}
+
+
+/* =====================================================
+   GUARDAR DATOS
+===================================================== */
+
+function saveProducts(){
+
+localStorage.setItem(
+"reventProducts",
+JSON.stringify(products)
+);
+
+}
+
+
+function saveUsers(){
+
+localStorage.setItem(
+"reventUsers",
+JSON.stringify(users)
+);
+
+}
+
+
+function saveConversations(){
+
+localStorage.setItem(
+"reventConversations",
+JSON.stringify(conversations)
+);
+
+}
+
+
+/* =====================================================
+   SEGURIDAD HTML
+===================================================== */
+
+function escapeHTML(value){
+
+return String(value || "")
+.replace(/&/g,"&amp;")
+.replace(/</g,"&lt;")
+.replace(/>/g,"&gt;")
+.replace(/"/g,"&quot;")
+.replace(/'/g,"&#039;");
+
+}
+
+
+/* =====================================================
+   ESTRELLAS
+===================================================== */
+
+function getStars(number){
+
+return "⭐".repeat(
+Number(number) || 0
+);
+
+}
+
+
+/* =====================================================
+   MOSTRAR PRODUCTOS
+===================================================== */
+
+function render(list=products){
+
+const box =
+document.getElementById("products");
+
+
+if(!list.length){
+
+box.innerHTML = `
+<div class="no-results">
+
+<div style="font-size:50px">
+🔎
+</div>
+
+<h3>
+No encontramos uniformes
+</h3>
+
+<p>
+Prueba cambiando los filtros.
+</p>
+
+</div>
+`;
+
+return;
+
+}
+
+
+box.innerHTML =
+list.map(p=>{
+
+const imageHTML =
+p.image
+?
+`<img
+src="${p.image}"
+alt="${escapeHTML(p.name)}"
+>`
+:
+`<span>${p.emoji || "👕"}</span>`;
+
+
+const canDelete =
+currentUser &&
+(
+currentUser === ADMIN_EMAIL ||
+currentUser === p.ownerEmail
+);
+
+
+return `
+
+<article class="product">
+
+<div class="product-img">
+${imageHTML}
+</div>
+
+<div class="product-body">
+
+<h3>
+${escapeHTML(p.name)}
+</h3>
+
+<div class="meta">
+
+🏫 ${escapeHTML(p.school)}
+
+<br>
+
+📏 Talla ${escapeHTML(p.size)}
+
+<br>
+
+⭐ Calidad:
+${getStars(p.quality)}
+
+</div>
+
+
+<div class="description">
+
+<b>📝 Descripción:</b>
+
+<br>
+
+${escapeHTML(
+p.description ||
+"No hay descripción."
+)}
+
+</div>
+
+
+<span class="status">
+Buen estado
+</span>
+
+
+${
+p.ai
+?
+`
+<div class="ai-mini">
+🤖 Revent IA:
+${p.ai.score}/5
+</div>
+`
+:
+""
+}
+
+
+<div class="price">
+S/ ${Number(p.price).toFixed(2)}
+</div>
+
+
+<button
+class="btn btn-primary"
+onclick="buy(${p.id})"
+>
+Ver producto
+</button>
+
+
+${
+canDelete
+?
+`
+<button
+class="btn"
+style="background:#ffe8e8;color:#b42318;margin-top:8px;width:100%"
+onclick="deleteProduct(${p.id})"
+>
+🗑️ Eliminar publicación
+</button>
+`
+:
+""
+}
+
+</div>
+
+</article>
+
+`;
+
+}).join("");
+
+}
+
+
+/* =====================================================
+   FILTROS
+===================================================== */
+
+function filterProducts(){
+
+const school =
+document.getElementById("school").value;
+
+const size =
+document.getElementById("size").value;
+
+const priceText =
+document.getElementById("maxPrice").value.trim();
+
+
+let maxPrice = Infinity;
+
+
+if(priceText !== ""){
+
+maxPrice = Number(priceText);
+
+if(isNaN(maxPrice) || maxPrice < 0){
+
+alert(
+"Ingresa un precio máximo válido."
+);
+
+return;
+
+}
+
+}
+
+
+const result =
+products.filter(p=>{
+
+return (
+
+(!school || p.school === school)
+
+&&
+
+(!size || p.size === size)
+
+&&
+
+p.price <= maxPrice
+
+);
+
+});
+
+
+render(result);
+
+
+document.getElementById(
+"filterInfo"
+).textContent =
+`Se encontraron ${result.length} uniforme${
+result.length !== 1 ? "s" : ""
+}.`;
+
+}
+
+
+/* =====================================================
+   BUSCADOR
+===================================================== */
+
+function searchProducts(){
+
+const q =
+document.getElementById(
+"heroSearch"
+).value
+.toLowerCase()
+.trim();
+
+
+const result =
+products.filter(p=>
+
+(
+p.name +
+" " +
+p.school +
+" " +
+(p.description || "")
+)
+.toLowerCase()
+.includes(q)
+
+);
+
+
+render(result);
+
+
+document.getElementById(
+"catalogo"
+).scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* =====================================================
+   PUBLICAR
+===================================================== */
+
+function openModal(){
+
+if(!currentUser){
+
+alert(
+"Primero debes registrarte o iniciar sesión."
+);
+
+openAuthModal();
+
+return;
+
+}
+
+document.getElementById(
+"modal"
+).style.display="flex";
+
+}
+
+
+function closeModal(){
+
+document.getElementById(
+"modal"
+).style.display="none";
+
+}
+
+
+/* =====================================================
+   FOTO
+===================================================== */
+
+function previewImage(){
+
+const input =
+document.getElementById("pimage");
+
+const preview =
+document.getElementById("imagePreview");
+
+const button =
+document.getElementById("aiButton");
+
+const file =
+input.files[0];
+
+
+selectedImageBase64=null;
+
+aiEvaluation=null;
+
+button.disabled=true;
+
+
+if(!file){
+
+preview.innerHTML="👕";
+
+return;
+
+}
+
+
+if(!file.type.startsWith("image/")){
+
+alert(
+"Selecciona una imagen válida."
+);
+
+input.value="";
+
+return;
+
+}
+
+
+const reader =
+new FileReader();
+
+
+reader.onload=function(e){
+
+selectedImageBase64 =
+e.target.result;
+
+
+preview.innerHTML = `
+<img
+src="${selectedImageBase64}"
+alt="Vista previa"
+>
+`;
+
+button.disabled=false;
+
+};
+
+
+reader.readAsDataURL(file);
+
+}
+
+
+/* =====================================================
+   IA
+===================================================== */
+
+async function analyzeWithAI(){
+
+if(!selectedImageBase64){
+
+alert(
+"Primero sube una fotografía."
+);
+
+return;
+
+}
+
+
+const button =
+document.getElementById("aiButton");
+
+const result =
+document.getElementById("aiResult");
+
+
+button.disabled=true;
+
+button.textContent=
+"⏳ Analizando...";
+
+
+try{
+
+const response =
+await fetch(
+"/api/analyze-condition",
+{
+
+method:"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
+
+body:JSON.stringify({
+image:selectedImageBase64
+})
+
+});
+
+
+const data =
+await response.json();
+
+
+if(!response.ok){
+
+throw new Error(
+data.error ||
+"No se pudo analizar la imagen."
+);
+
+}
+
+
+aiEvaluation=data;
+
+
+result.innerHTML=`
+
+<div class="ai-score">
+⭐ ${data.score}/5
+</div>
+
+<strong>
+${escapeHTML(data.condition)}
+</strong>
+
+<p class="ai-observation">
+${escapeHTML(data.observation)}
+</p>
+
+<small>
+${escapeHTML(data.warning)}
+</small>
+
+`;
+
+}catch(error){
+
+result.innerHTML=`
+
+<strong>
+❌ No se pudo analizar.
+</strong>
+
+<p>
+${escapeHTML(error.message)}
+</p>
+
+`;
+
+}finally{
+
+button.disabled=false;
+
+button.textContent=
+"🤖 Analizar foto con IA";
+
+}
+
+}
+
+
+/* =====================================================
+   PUBLICAR PRODUCTO
+===================================================== */
+
+function publish(){
+
+if(!currentUser){
+
+alert(
+"Debes iniciar sesión."
+);
+
+closeModal();
+
+openAuthModal();
+
+return;
+
+}
+
+
+const name =
+document.getElementById("pname")
+.value.trim();
+
+
+const school =
+document.getElementById("pschool")
+.value.trim();
+
+
+const size =
+document.getElementById("psize")
+.value;
+
+
+const price =
+Number(
+document.getElementById("pprice")
+.value
+);
+
+
+const description =
+document.getElementById(
+"pdescription"
+).value.trim();
+
+
+const quality =
+Number(
+document.getElementById("pquality")
+.value
+);
+
+
+if(
+!name ||
+!school ||
+!price ||
+price<=0
+){
+
+alert(
+"Completa correctamente los datos principales."
+);
+
+return;
+
+}
+
+
+products.unshift({
+
+id:Date.now(),
+
+name:name,
+
+school:school,
+
+size:size,
+
+price:price,
+
+description:
+description ||
+"Sin descripción.",
+
+quality:quality,
+
+emoji:"👕",
+
+image:selectedImageBase64,
+
+ai:aiEvaluation,
+
+ownerEmail:currentUser
+
+});
+
+
+saveProducts();
+
+render(products);
+
+closeModal();
+
+clearPublishForm();
+
+
+document.getElementById(
+"catalogo"
+).scrollIntoView({
+behavior:"smooth"
+});
+
+
+alert(
+"🎉 ¡Uniforme publicado correctamente!"
+);
+
+}
+
+
+/* =====================================================
+   BORRAR PRODUCTO
+===================================================== */
+
+function deleteProduct(id){
+
+const product =
+products.find(
+p=>p.id===id
+);
+
+
+if(!product)return;
+
+
+if(!currentUser){
+
+alert(
+"Debes iniciar sesión."
+);
+
+return;
+
+}
+
+
+const allowed =
+currentUser === ADMIN_EMAIL ||
+currentUser === product.ownerEmail;
+
+
+if(!allowed){
+
+alert(
+"❌ Solo el administrador o quien publicó el uniforme puede eliminarlo."
+);
+
+return;
+
+}
+
+
+if(
+!confirm(
+`¿Eliminar "${product.name}"?`
+)
+)return;
+
+
+products =
+products.filter(
+p=>p.id!==id
+);
+
+
+saveProducts();
+
+render(products);
+
+alert(
+"🗑️ Publicación eliminada."
+);
+
+}
+
+
+/* =====================================================
+   DETALLE DEL PRODUCTO
+===================================================== */
+
+function buy(id){
+
+const product =
+products.find(
+p=>p.id===id
+);
+
+
+if(!product)return;
+
+
+const imageHTML =
+product.image
+?
+`
+<img
+class="detail-image"
+src="${product.image}"
+alt="${escapeHTML(product.name)}"
+>
+`
+:
+`
+<div style="font-size:100px;text-align:center">
+${product.emoji || "👕"}
+</div>
+`;
+
+
+const seller =
+escapeHTML(product.ownerEmail);
+
+
+document.getElementById(
+"detailContent"
+).innerHTML=`
+
+${imageHTML}
+
+<h2>
+${escapeHTML(product.name)}
+</h2>
+
+<p>
+🏫 <b>Institución:</b><br>
+${escapeHTML(product.school)}
+</p>
+
+<p>
+📏 <b>Talla:</b>
+${escapeHTML(product.size)}
+</p>
+
+<p>
+⭐ <b>Calidad:</b><br>
+${getStars(product.quality)}
+</p>
+
+<div class="description">
+
+<b>📝 Descripción</b>
+
+<p>
+${escapeHTML(
+product.description ||
+"Sin descripción."
+)}
+</p>
+
+</div>
+
+${
+product.ai
+?
+`
+<div class="detail-ai">
+
+<strong>
+🤖 Evaluación de Revent IA
+</strong>
+
+<br><br>
+
+⭐ ${product.ai.score}/5
+
+<br>
+
+<b>
+${escapeHTML(product.ai.condition)}
+</b>
+
+<p>
+${escapeHTML(product.ai.observation)}
+</p>
+
+<small>
+${escapeHTML(product.ai.warning)}
+</small>
+
+</div>
+`
+:
+""
+}
+
+<div class="detail-price">
+S/ ${Number(product.price).toFixed(2)}
+</div>
+
+<p>
+👤 <b>Vendedor:</b><br>
+${seller}
+</p>
+
+<button
+class="btn btn-primary"
+style="width:100%"
+onclick="contactSeller(${product.id})"
+>
+💬 Contactar vendedor
+</button>
+
+`;
+
+
+document.getElementById(
+"detailModal"
+).style.display="flex";
+
+}
+
+
+function closeDetail(){
+
+document.getElementById(
+"detailModal"
+).style.display="none";
+
+}
+
+
+/* =====================================================
+   CONTACTAR VENDEDOR
+===================================================== */
+
+function contactSeller(productId){
+
+if(!currentUser){
+
+alert(
+"Para contactar al vendedor debes iniciar sesión."
+);
+
+closeDetail();
+
+openAuthModal();
+
+return;
+
+}
+
+
+const product =
+products.find(
+p=>p.id===productId
+);
+
+
+if(!product)return;
+
+
+if(
+product.ownerEmail === currentUser
+){
+
+alert(
+"Esta publicación pertenece a tu cuenta."
+);
+
+return;
+
+}
+
+
+let conversation =
+conversations.find(c=>
+
+c.productId === productId &&
+
+c.buyerEmail === currentUser &&
+
+c.sellerEmail === product.ownerEmail
+
+);
+
+
+if(!conversation){
+
+conversation={
+
+id:Date.now(),
+
+productId:product.id,
+
+productName:product.name,
+
+buyerEmail:currentUser,
+
+sellerEmail:product.ownerEmail,
+
+messages:[
+
+{
+
+sender:product.ownerEmail,
+
+text:
+`Hola. Soy el vendedor de "${product.name}". ¿En qué puedo ayudarte?`,
+
+date:new Date().toLocaleString()
+
+}
+
+]
+
+};
+
+
+conversations.push(
+conversation
+);
+
+saveConversations();
+
+}
+
+
+activeConversationId =
+conversation.id;
+
+
+closeDetail();
+
+openChat();
+
+renderConversations();
+
+}
+
+
+/* =====================================================
+   ABRIR CHAT
+===================================================== */
+
+function openChat(){
+
+const conversation =
+conversations.find(
+c=>c.id===activeConversationId
+);
+
+
+if(!conversation)return;
+
+
+const otherUser =
+currentUser === conversation.buyerEmail
+?
+conversation.sellerEmail
+:
+conversation.buyerEmail;
+
+
+document.getElementById(
+"chatBox"
+).innerHTML=`
+
+<div class="chat-box">
+
+<div class="chat-header">
+
+<strong>
+💬 ${escapeHTML(conversation.productName)}
+</strong>
+
+<br>
+
+<small>
+Conversación con:
+${escapeHTML(otherUser)}
+</small>
+
+</div>
+
+
+<div
+class="chat-messages"
+id="chatMessages"
+>
+
+${conversation.messages.map(m=>`
+
+<div class="message ${
+m.sender === currentUser
+?
+"mine"
+:
+"theirs"
+}">
+
+${escapeHTML(m.text)}
+
+<small>
+${escapeHTML(m.date)}
+</small>
+
+</div>
+
+`).join("")}
+
+</div>
+
+
+<div class="chat-input">
+
+<input
+id="chatInput"
+placeholder="Escribe un mensaje..."
+maxlength="300"
+onkeydown="chatEnter(event)"
+>
+
+<button
+class="btn btn-primary"
+onclick="sendMessage()"
+>
+Enviar
+</button>
+
+</div>
+
+</div>
+
+`;
+
+
+document.getElementById(
+"chatModal"
+).style.display="flex";
+
+
+setTimeout(()=>{
+
+const messages =
+document.getElementById(
+"chatMessages"
+);
+
+if(messages){
+
+messages.scrollTop =
+messages.scrollHeight;
+
+}
+
+},50);
+
+}
+
+
+function closeChat(){
+
+document.getElementById(
+"chatModal"
+).style.display="none";
+
+}
+
+
+/* =====================================================
+   ENVIAR MENSAJE
+===================================================== */
+
+function sendMessage(){
+
+if(!currentUser)return;
+
+
+const input =
+document.getElementById(
+"chatInput"
+);
+
+
+const text =
+input.value.trim();
+
+
+if(!text)return;
+
+
+const conversation =
+conversations.find(
+c=>c.id===activeConversationId
+);
+
+
+if(!conversation)return;
+
+
+conversation.messages.push({
+
+sender:currentUser,
+
+text:text,
+
+date:new Date().toLocaleString()
+
+});
+
+
+saveConversations();
+
+input.value="";
+
+openChat();
+
+renderConversations();
+
+}
+
+
+/* =====================================================
+   ENTER EN CHAT
+===================================================== */
+
+function chatEnter(event){
+
+if(event.key==="Enter"){
+
+sendMessage();
+
+}
+
+}
+
+
+/* =====================================================
+   MOSTRAR CONVERSACIONES
+===================================================== */
+
+function renderConversations(){
+
+const box =
+document.getElementById(
+"conversationList"
+);
+
+
+if(!currentUser){
+
+box.innerHTML=`
+
+<div class="empty-conversations">
+
+<div style="font-size:50px">
+💬
+</div>
+
+<h3>
+Inicia sesión para ver tus conversaciones
+</h3>
+
+<button
+class="btn btn-primary"
+onclick="openAuthModal()"
+>
+Iniciar sesión
+</button>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+const mine =
+conversations.filter(c=>
+
+c.buyerEmail === currentUser ||
+
+c.sellerEmail === currentUser
+
+);
+
+
+if(!mine.length){
+
+box.innerHTML=`
+
+<div class="empty-conversations">
+
+<div style="font-size:50px">
+💬
+</div>
+
+<h3>
+Todavía no tienes conversaciones
+</h3>
+
+<p>
+Cuando contactes a un vendedor,
+la conversación aparecerá aquí.
+</p>
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+box.innerHTML =
+mine.map(c=>{
+
+const other =
+currentUser === c.buyerEmail
+?
+c.sellerEmail
+:
+c.buyerEmail;
+
+
+const last =
+c.messages[
+c.messages.length-1
+];
+
+
+return `
+
+<div
+class="conversation-card"
+onclick="openConversation(${c.id})"
+>
+
+<div class="conversation-title">
+
+💬 ${escapeHTML(c.productName)}
+
+</div>
+
+<div class="conversation-user">
+
+👤 ${escapeHTML(other)}
+
+</div>
+
+<div class="last-message">
+
+${escapeHTML(
+last?.text || ""
+)}
+
+</div>
+
+</div>
+
+`;
+
+}).join("");
+
+}
+
+
+function openConversation(id){
+
+activeConversationId=id;
+
+openChat();
+
+}
+
+
+/* =====================================================
+   LOGIN / REGISTRO
+===================================================== */
+
+function openAuthModal(){
+
+document.getElementById(
+"authModal"
+).style.display="flex";
+
+}
+
+
+function closeAuthModal(){
+
+document.getElementById(
+"authModal"
+).style.display="none";
+
+}
+
+
+function registerUser(){
+
+const email =
+document.getElementById(
+"authEmail"
+).value
+.trim()
+.toLowerCase();
+
+
+if(
+!email ||
+!email.includes("@")
+){
+
+alert(
+"Escribe un correo electrónico válido."
+);
+
+return;
+
+}
+
+
+if(
+users.some(
+u=>u.email===email
+)
+){
+
+alert(
+"Ese correo ya está registrado. Inicia sesión."
+);
+
+return;
+
+}
+
+
+users.push({
+email:email
+});
+
+
+saveUsers();
+
+
+currentUser=email;
+
+localStorage.setItem(
+"reventCurrentUser",
+email
+);
+
+
+closeAuthModal();
+
+updateAccountButton();
+
+renderConversations();
+
+
+alert(
+`¡Registro exitoso!\n\n${email}`
+);
+
+}
+
+
+function loginUser(){
+
+const email =
+document.getElementById(
+"authEmail"
+).value
+.trim()
+.toLowerCase();
+
+
+if(
+!email ||
+!email.includes("@")
+){
+
+alert(
+"Escribe un correo válido."
+);
+
+return;
+
+}
+
+
+const exists =
+users.some(
+u=>u.email===email
+);
+
+
+if(!exists){
+
+alert(
+"Ese correo no está registrado. Primero regístrate."
+);
+
+return;
+
+}
+
+
+currentUser=email;
+
+localStorage.setItem(
+"reventCurrentUser",
+email
+);
+
+
+closeAuthModal();
+
+updateAccountButton();
+
+renderConversations();
+
+
+alert(
+`¡Bienvenido!\n\n${email}`
+);
+
+}
+
+
+function logoutUser(){
+
+currentUser=null;
+
+localStorage.removeItem(
+"reventCurrentUser"
+);
+
+updateAccountButton();
+
+renderConversations();
+
+alert(
+"Sesión cerrada."
+);
+
+}
+
+
+/* =====================================================
+   BOTÓN DE CUENTA
+===================================================== */
+
+function updateAccountButton(){
+
+const button =
+document.getElementById(
+"accountButton"
+);
+
+
+if(!button)return;
+
+
+if(currentUser){
+
+button.textContent =
+"👤 " + currentUser;
+
+button.onclick =
+logoutUser;
+
+}else{
+
+button.textContent =
+"👤 Registrarse";
+
+button.onclick =
+openAuthModal;
+
+}
+
+}
+
+
+/* =====================================================
+   LIMPIAR PUBLICACIÓN
+===================================================== */
+
+function clearPublishForm(){
+
+document.getElementById(
+"pname"
+).value="";
+
+
+document.getElementById(
+"pschool"
+).value="";
+
+
+document.getElementById(
+"pprice"
+).value="";
+
+
+document.getElementById(
+"pdescription"
+).value="";
+
+
+document.getElementById(
+"pimage"
+).value="";
+
+
+document.getElementById(
+"pquality"
+).value="5";
+
+
+document.getElementById(
+"imagePreview"
+).innerHTML="👕";
+
+
+document.getElementById(
+"aiResult"
+).innerHTML=
+"Sube una fotografía para analizarla.";
+
+
+document.getElementById(
+"aiButton"
+).disabled=true;
+
+
+selectedImageBase64=null;
+
+aiEvaluation=null;
+
+}
+
+
+/* =====================================================
+   CERRAR MODALES AL HACER CLIC AFUERA
+===================================================== */
+
+window.addEventListener(
+"click",
+function(e){
+
+if(
+e.target ===
+document.getElementById("modal")
+){
+
+closeModal();
+
+}
+
+
+if(
+e.target ===
+document.getElementById("detailModal")
+){
+
+closeDetail();
+
+}
+
+
+if(
+e.target ===
+document.getElementById("authModal")
+){
+
+closeAuthModal();
+
+}
+
+
+if(
+e.target ===
+document.getElementById("chatModal")
+){
+
+closeChat();
+
+}
+
+});
+
+
+/* =====================================================
+   BUSCADOR CON ENTER
+===================================================== */
+
+document.getElementById(
+"heroSearch"
+).addEventListener(
+"keydown",
+function(e){
+
+if(e.key==="Enter"){
+
+searchProducts();
+
+}
+
+});
+
+
+/* =====================================================
+   INICIAR
+===================================================== */
+
+render(products);
+
+updateAccountButton();
+
+renderConversations();
+
+</script>
+
+</body>
+</html>
